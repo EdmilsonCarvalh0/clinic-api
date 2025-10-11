@@ -1,0 +1,2 @@
+ALTER TABLE patients
+DROP CONSTRAINT patients_date_of_birth_key;

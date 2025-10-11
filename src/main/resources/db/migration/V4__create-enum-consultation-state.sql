@@ -1,0 +1,7 @@
+CREATE TYPE consultation_state AS ENUM (
+    'SCHEDULED',
+    'COMPLETED',
+    'CANCELED',
+    'RESCHEDULED',
+    'PENDING_RESCHEDULING'
+);
