@@ -15,4 +15,5 @@ public final class ErrorMessages {
     public static final String INVALID_SPECIALTY = "Especialidade não registrada ou inválida.";
 
     public static final String APPOINTMENT_CONFLICT = "Já existe uma consulta nesse horário.";
+    public static final String REATROACTIVE_APPOINTMENT = "O agendamento solicitado é retroativo.";
 }

@@ -9,6 +9,7 @@ import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationListi
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Doctor;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Patient;
 import com.medicalclinicsystem.clinic_api.infrastructure.exception.ConflictException;
+import com.medicalclinicsystem.clinic_api.infrastructure.exception.RetroactiveAppointmentException;
 import com.medicalclinicsystem.clinic_api.infrastructure.persistence.doctor.DoctorQueryRepository;
 import com.medicalclinicsystem.clinic_api.infrastructure.persistence.patient.PatientQueryRepository;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Consultation;
@@ -23,6 +24,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.function.Function;
 
@@ -45,6 +47,7 @@ public class ConsultationService {
         var appointment = new AppointmentDateTime(dto.date(), dto.hour(), factory);
 
         checkConflict(appointment, doctor, patient);
+        checkIfTheAppointmentIsRetroactive(appointment);
 
         var consultation = Consultation.builder()
                 .patient(patient)
@@ -120,6 +123,12 @@ public class ConsultationService {
 
         if (hasConflict){
             throw new ConflictException(ErrorMessages.APPOINTMENT_CONFLICT);
+        }
+    }
+
+    public void checkIfTheAppointmentIsRetroactive(AppointmentDateTime appointment){
+        if (appointment.getLocalDateTime().isBefore(LocalDateTime.now())){
+            throw new RetroactiveAppointmentException(ErrorMessages.REATROACTIVE_APPOINTMENT);
         }
     }
 }
