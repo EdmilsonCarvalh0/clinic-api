@@ -14,7 +14,7 @@ public class DoctorQueryRepositoryImpl implements DoctorQueryRepository {
     private final DoctorRepository repository;
 
     @Override
-    public Optional<Doctor> findActiveById(Integer id) {
+    public Optional<Doctor> findActiveById(Long id) {
         return repository.findByIdAndActiveTrue(id);
     }
 }
