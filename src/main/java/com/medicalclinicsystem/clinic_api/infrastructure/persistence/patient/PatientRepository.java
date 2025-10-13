@@ -10,7 +10,7 @@ import java.util.Optional;
 public interface PatientRepository extends JpaRepository<Patient, Integer> {
     Page<Patient> findAllByActiveTrue(Pageable pageable);
 
-    Optional<Patient> findPatientById(Integer id);
+    Optional<Patient> findPatientById(Long id);
 
-    Optional<Patient> findByIdAndActiveTrue(Integer id);
+    Optional<Patient> findByIdAndActiveTrue(Long id);
 }

@@ -37,6 +37,13 @@ public class GlobalExceptionHandler {
                 .body(ex.getMessage());
     }
 
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity handleConflictException(ConflictException ex){
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(ex.getMessage());
+    }
+
     private record ValidationErrorData(String field, String message){
         public ValidationErrorData(FieldError error){
             this(error.getField(), error.getDefaultMessage());
