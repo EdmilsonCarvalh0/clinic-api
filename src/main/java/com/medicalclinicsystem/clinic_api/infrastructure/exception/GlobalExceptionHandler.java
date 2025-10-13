@@ -37,6 +37,20 @@ public class GlobalExceptionHandler {
                 .body(ex.getMessage());
     }
 
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity handleConflictException(ConflictException ex){
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(ex.getMessage());
+    }
+
+    @ExceptionHandler(RetroactiveAppointmentException.class)
+    public ResponseEntity handleRetroactiveScheduleException(RetroactiveAppointmentException ex){
+        return ResponseEntity
+                .unprocessableEntity()
+                .body(ex.getMessage());
+    }
+
     private record ValidationErrorData(String field, String message){
         public ValidationErrorData(FieldError error){
             this(error.getField(), error.getDefaultMessage());

@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 
 public record DoctorUpdateData(
         @NotNull
-        Integer id,
+        Long id,
         String email,
         String phoneNumber,
         DataAddress address

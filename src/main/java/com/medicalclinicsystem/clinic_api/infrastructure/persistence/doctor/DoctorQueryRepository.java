@@ -6,5 +6,5 @@ import java.util.Optional;
 
 
 public interface DoctorQueryRepository {
-    Optional<Doctor> findActiveById(Integer id);
+    Optional<Doctor> findActiveById(Long id);
 }

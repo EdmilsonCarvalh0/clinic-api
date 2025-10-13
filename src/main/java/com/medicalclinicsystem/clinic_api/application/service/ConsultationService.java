@@ -6,6 +6,10 @@ import com.medicalclinicsystem.clinic_api.application.validator.ValidatorFactory
 import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationDatailData;
 import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationRegisterData;
 import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationListingData;
+import com.medicalclinicsystem.clinic_api.domain.model.entities.Doctor;
+import com.medicalclinicsystem.clinic_api.domain.model.entities.Patient;
+import com.medicalclinicsystem.clinic_api.infrastructure.exception.ConflictException;
+import com.medicalclinicsystem.clinic_api.infrastructure.exception.RetroactiveAppointmentException;
 import com.medicalclinicsystem.clinic_api.infrastructure.persistence.doctor.DoctorQueryRepository;
 import com.medicalclinicsystem.clinic_api.infrastructure.persistence.patient.PatientQueryRepository;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Consultation;
@@ -20,9 +24,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.util.List;
+import java.util.function.Function;
 
 @Service
 @AllArgsConstructor
@@ -40,10 +44,15 @@ public class ConsultationService {
         var patient = patientQueryRepository.findActiveById(dto.patientId())
                 .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.PATIENT_NOT_FOUND));
 
+        var appointment = new AppointmentDateTime(dto.date(), dto.hour(), factory);
+
+        checkConflict(appointment, doctor, patient);
+        checkIfTheAppointmentIsRetroactive(appointment);
+
         var consultation = Consultation.builder()
                 .patient(patient)
                 .doctor(doctor)
-                .appointmentDateTime(new AppointmentDateTime(dto.date(), dto.hour(), factory))
+                .appointmentDateTime(appointment)
                 .state(new ScheduledState())
                 .build();
 
@@ -95,9 +104,31 @@ public class ConsultationService {
         repository.save(consultation);
     }
 
-    private LocalDateTime handleDateTime(String date, String hour){
-        LocalDate localDate = LocalDate.parse(date);
-        LocalTime localTime = LocalTime.parse(hour);
-        return LocalDateTime.of(localDate, localTime);
+    private void checkConflict(AppointmentDateTime appointment, Doctor doctor, Patient patient) {
+        var doctorConsultations = repository.findByDoctorId(doctor.getId());
+        var patientConsultations = repository.findByPatientId(patient.getId());
+
+        checkTimeConflict(doctorConsultations, Consultation::getAppointmentDateTime, appointment);
+        checkTimeConflict(patientConsultations, Consultation::getAppointmentDateTime, appointment);
+    }
+
+    private <T> void checkTimeConflict(List<T> consultations,
+                                  Function<T, AppointmentDateTime> extractor,
+                                  AppointmentDateTime appointment){
+
+        boolean hasConflict = consultations.stream()
+                .anyMatch(c -> extractor.apply(c)
+                        .getLocalDateTime()
+                        .isEqual(appointment.getLocalDateTime()));
+
+        if (hasConflict){
+            throw new ConflictException(ErrorMessages.APPOINTMENT_CONFLICT);
+        }
+    }
+
+    public void checkIfTheAppointmentIsRetroactive(AppointmentDateTime appointment){
+        if (appointment.getLocalDateTime().isBefore(LocalDateTime.now())){
+            throw new RetroactiveAppointmentException(ErrorMessages.REATROACTIVE_APPOINTMENT);
+        }
     }
 }

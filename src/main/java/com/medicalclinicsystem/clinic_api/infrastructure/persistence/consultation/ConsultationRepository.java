@@ -6,9 +6,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
+
 public interface ConsultationRepository extends JpaRepository<Consultation, Long> {
-    Page<Consultation> findByPatientId(Long patientId, Pageable pageable);
-    Page<Consultation> findByDoctorId(Long patientId, Pageable pageable);
+    Page<Consultation> findByDoctorId(Long id, Pageable pageable);
+    Page<Consultation> findByPatientId(Long id, Pageable pageable);
+
+    List<Consultation> findByDoctorId(Long id);
+    List<Consultation> findByPatientId(Long id);
 
     Page<Consultation> findAllByState(ConsultationState state, Pageable pageable);
 }
