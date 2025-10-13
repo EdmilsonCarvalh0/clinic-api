@@ -4,22 +4,24 @@ import com.medicalclinicsystem.clinic_api.api.dto.doctor.DoctorListingData;
 import com.medicalclinicsystem.clinic_api.api.dto.patient.PatientListingData;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Consultation;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.enums.ConsultationStatus;
+import com.medicalclinicsystem.clinic_api.shared.datetime.DateTimePatterns;
 
-import java.time.LocalDateTime;
 
-public record ConsultationListingData(
+public record ConsultationDetailData(
         Long id,
         PatientListingData patient,
         DoctorListingData doctor,
-        LocalDateTime dateTime,
+        String date,
+        String hour,
         ConsultationStatus state
 ) {
-    public ConsultationListingData (Consultation c){
+    public ConsultationDetailData(Consultation c){
         this(
                 c.getId(),
                 new PatientListingData(c.getPatient()),
                 new DoctorListingData(c.getDoctor()),
-                c.getAppointmentDateTime().getLocalDateTime(),
+                c.getAppointmentDateTime().getLocalDateTime().format(DateTimePatterns.DATE_FORMATTER),
+                c.getAppointmentDateTime().getLocalDateTime().format(DateTimePatterns.TIME_FORMATTER),
                 c.getState().getStateId());
     }
 }

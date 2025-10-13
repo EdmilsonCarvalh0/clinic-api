@@ -1,8 +1,8 @@
 package com.medicalclinicsystem.clinic_api.api.controller;
 
+import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationDetailData;
 import com.medicalclinicsystem.clinic_api.application.service.ConsultationService;
 import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationRegisterData;
-import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationListingData;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.enums.ConsultationStatus;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -35,7 +35,7 @@ public class ConsultationController {
 
     // GET
     @GetMapping
-    public ResponseEntity<Page<ConsultationListingData>> getAllConsultations(
+    public ResponseEntity<Page<ConsultationDetailData>> getAllConsultations(
             @PageableDefault(size = 3, sort = {"dateTime"}, direction = Sort.Direction.DESC) Pageable pageable){
 
         var page = service.findAll(pageable);
@@ -43,7 +43,7 @@ public class ConsultationController {
     }
 
     @GetMapping("/state={state}")
-    public ResponseEntity<Page<ConsultationListingData>> getAllByState(
+    public ResponseEntity<Page<ConsultationDetailData>> getAllByState(
             @PathVariable String state,
             @PageableDefault(size = 3, sort = {"dateTime"}, direction = Sort.Direction.DESC) Pageable pageable){
 
@@ -53,7 +53,7 @@ public class ConsultationController {
     }
 
     @GetMapping("/patient={id}")
-    public ResponseEntity<Page<ConsultationListingData>> getAllConsultationsByPatientId(
+    public ResponseEntity<Page<ConsultationDetailData>> getAllConsultationsByPatientId(
             @PathVariable Long id,
             @PageableDefault(size = 3, sort = {"dateTime"}) Pageable pageable){
 
@@ -62,7 +62,7 @@ public class ConsultationController {
     }
 
     @GetMapping("/doctor={id}")
-    public ResponseEntity<Page<ConsultationListingData>> getAllConsultationsByDoctorId(
+    public ResponseEntity<Page<ConsultationDetailData>> getAllConsultationsByDoctorId(
             @PathVariable Long id,
             @PageableDefault(size = 3, sort = {"dateTime"}) Pageable pageable){
 
