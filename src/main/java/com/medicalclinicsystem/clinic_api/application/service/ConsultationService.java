@@ -3,9 +3,8 @@ package com.medicalclinicsystem.clinic_api.application.service;
 import com.medicalclinicsystem.clinic_api.application.service.consultation.state.ConsultationState;
 import com.medicalclinicsystem.clinic_api.application.service.consultation.state.ScheduledState;
 import com.medicalclinicsystem.clinic_api.application.validator.ValidatorFactory;
-import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationDatailData;
+import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationDetailData;
 import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationRegisterData;
-import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationListingData;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Doctor;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Patient;
 import com.medicalclinicsystem.clinic_api.infrastructure.exception.ConflictException;
@@ -38,7 +37,7 @@ public class ConsultationService {
     private final DoctorQueryRepository doctorQueryRepository;
 
     @Transactional
-    public ConsultationDatailData saveConsultation(ConsultationRegisterData dto){
+    public ConsultationDetailData saveConsultation(ConsultationRegisterData dto){
         var doctor = doctorQueryRepository.findActiveById(dto.doctorId())
                 .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.DOCTOR_NOT_FOUND));
         var patient = patientQueryRepository.findActiveById(dto.patientId())
@@ -58,7 +57,7 @@ public class ConsultationService {
 
         repository.save(consultation);
 
-        return new ConsultationDatailData(consultation);
+        return new ConsultationDetailData(consultation);
     }
 
     public String confirmConsultation(Long id){
@@ -71,26 +70,26 @@ public class ConsultationService {
                 .orElseGet(() -> "A consulta informada não existe.");
     }
 
-    public Page<ConsultationListingData> findAll(Pageable pageable) {
+    public Page<ConsultationDetailData> findAll(Pageable pageable) {
         return repository.findAll(pageable)
-                .map(ConsultationListingData::new);
+                .map(ConsultationDetailData::new);
     }
 
-    public Page<ConsultationListingData> findAllByState(String state, Pageable pageable){
+    public Page<ConsultationDetailData> findAllByState(String state, Pageable pageable){
         var enumState = ConsultationStatus.valueOf(state);
         var consultationState = ConsultationState.getState(enumState);
         return repository.findAllByState(consultationState, pageable)
-                .map(ConsultationListingData::new);
+                .map(ConsultationDetailData::new);
     }
 
-    public Page<ConsultationListingData> findByPatient(Long patientId, Pageable pageable){
+    public Page<ConsultationDetailData> findByPatient(Long patientId, Pageable pageable){
         return repository.findByPatientId(patientId, pageable)
-                .map(ConsultationListingData::new);
+                .map(ConsultationDetailData::new);
     }
 
-    public Page<ConsultationListingData> findByDoctor(Long doctorId, Pageable pageable){
+    public Page<ConsultationDetailData> findByDoctor(Long doctorId, Pageable pageable){
         return repository.findByDoctorId(doctorId, pageable)
-                .map(ConsultationListingData::new);
+                .map(ConsultationDetailData::new);
     }
 
     @Transactional
