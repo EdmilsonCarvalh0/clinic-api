@@ -1,6 +1,6 @@
 package com.medicalclinicsystem.clinic_api.application.service.consultation;
 
-import com.medicalclinicsystem.clinic_api.application.consultation.state.*;
+
 import com.medicalclinicsystem.clinic_api.application.service.consultation.state.ConsultationState;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.enums.ConsultationStatus;
 import jakarta.persistence.AttributeConverter;
