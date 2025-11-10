@@ -17,10 +17,9 @@ class CpfValidator implements Validator<String> {
     public static final Pattern CPF_NUMBER_PATTERN = Pattern.compile(CPF_REGEX);
 
     @Override
-    public void validate(ArrayList<String> cpfNumber){
-        var number = cpfNumber.get(0);
+    public void validate(String cpfNumber){
 
-        if (!checkPatternNumber(number) || !applyValidationCalculation(number)){
+        if (!checkPatternNumber(cpfNumber) || !applyValidationCalculation(cpfNumber)){
             throw new InvalidInputException(Cpf.class.getSimpleName().toUpperCase(), ErrorMessages.INVALID_CPF);
         }
     }

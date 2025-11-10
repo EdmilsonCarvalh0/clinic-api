@@ -1,6 +1,7 @@
 package com.medicalclinicsystem.clinic_api.api.dto.doctor;
 
-import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.DataAddress;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.dto.AddressData;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.dto.CrmData;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
@@ -12,23 +13,18 @@ public record DoctorRegisterData(
         @Email
         String email,
 
+        @Valid
+        CrmData crm,
+
         @NotBlank(message = "{phone.number.required}")
         @Pattern(regexp = "\\d{10,11}", message = "{phone.number.invalid}")
         String phoneNumber,
-
-        @NotBlank(message = "{crm.required}")
-        @Pattern(regexp = "\\d{4,6}", message = "{crm.invalid}")
-        String crmNumber,
-
-        @NotBlank(message = "{registration.state.required}")
-        @Pattern(regexp = "^[a-zA-Z]{2}+$", message = "{registration.state.invalid}")
-        String registrationState,
 
         @NotBlank(message = "{specialty.required}")
         String specialty,
 
         @NotNull
         @Valid
-        DataAddress address
+        AddressData address
 ) {
 }

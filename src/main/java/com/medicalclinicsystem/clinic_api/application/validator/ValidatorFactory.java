@@ -14,11 +14,10 @@ public class ValidatorFactory {
         this.validators = validators;
     }
 
-    public <T> Validator<String> getValidator(Class<T> clazz){
-        return (Validator<String>) validators.stream()
+    public Validator<?> getValidator(Class<?> clazz){
+        return validators.stream()
                 .filter(v -> v.supports(clazz))
-                .map(v -> (Validator<String>) v)
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(("Validador não encontrado para " + clazz)));
+                .orElseThrow(() -> new IllegalArgumentException((STR."Validador não encontrado para \{clazz.getSimpleName()}")));
     }
 }

@@ -1,6 +1,6 @@
 package com.medicalclinicsystem.clinic_api.api.dto.patient;
 
-import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.DataAddress;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.dto.AddressData;
 import jakarta.validation.constraints.*;
 
 public record PatientUpdateData(
@@ -8,5 +8,5 @@ public record PatientUpdateData(
         Long id,
         String email,
         String phoneNumber,
-        DataAddress address
+        AddressData address
 ) { }

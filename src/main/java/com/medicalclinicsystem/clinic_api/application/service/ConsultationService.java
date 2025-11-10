@@ -7,6 +7,7 @@ import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationDetai
 import com.medicalclinicsystem.clinic_api.api.dto.consultation.ConsultationRegisterData;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Doctor;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Patient;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.builders.AppointmentDateTimeBuilder;
 import com.medicalclinicsystem.clinic_api.infrastructure.exception.ConflictException;
 import com.medicalclinicsystem.clinic_api.infrastructure.exception.RetroactiveAppointmentException;
 import com.medicalclinicsystem.clinic_api.infrastructure.persistence.doctor.DoctorQueryRepository;
@@ -43,10 +44,10 @@ public class ConsultationService {
         var patient = patientQueryRepository.findActiveById(dto.patientId())
                 .orElseThrow(() -> new EntityNotFoundException(ErrorMessages.PATIENT_NOT_FOUND));
 
-        var appointment = new AppointmentDateTime(dto.date(), dto.hour(), factory);
+        var appointment = AppointmentDateTimeBuilder.build(dto.dateTimeData(), factory);
 
-        checkConflict(appointment, doctor, patient);
         checkIfTheAppointmentIsRetroactive(appointment);
+        checkConflict(appointment, doctor, patient);
 
         var consultation = Consultation.builder()
                 .patient(patient)

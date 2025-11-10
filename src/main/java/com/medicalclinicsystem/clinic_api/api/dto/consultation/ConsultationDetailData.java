@@ -5,6 +5,7 @@ import com.medicalclinicsystem.clinic_api.api.dto.patient.PatientListingData;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Consultation;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.enums.ConsultationStatus;
 import com.medicalclinicsystem.clinic_api.shared.datetime.DateTimePatterns;
+import com.medicalclinicsystem.clinic_api.shared.datetime.DateTimeUtils;
 
 
 public record ConsultationDetailData(
@@ -20,8 +21,8 @@ public record ConsultationDetailData(
                 c.getId(),
                 new PatientListingData(c.getPatient()),
                 new DoctorListingData(c.getDoctor()),
-                c.getAppointmentDateTime().getLocalDateTime().format(DateTimePatterns.DATE_FORMATTER),
-                c.getAppointmentDateTime().getLocalDateTime().format(DateTimePatterns.TIME_FORMATTER),
+                DateTimeUtils.formatDate(c.getAppointmentDateTime().getLocalDateTime()),
+                DateTimeUtils.formatTime(c.getAppointmentDateTime().getLocalDateTime()),
                 c.getState().getStateId());
     }
 }

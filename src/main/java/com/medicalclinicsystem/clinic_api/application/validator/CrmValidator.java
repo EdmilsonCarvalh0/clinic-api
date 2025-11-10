@@ -1,5 +1,6 @@
 package com.medicalclinicsystem.clinic_api.application.validator;
 
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.dto.CrmData;
 import com.medicalclinicsystem.clinic_api.shared.constants.ErrorMessages;
 import com.medicalclinicsystem.clinic_api.shared.exceptions.InvalidInputException;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.enums.RegistrationState;
@@ -7,24 +8,21 @@ import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.Crm;
 import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.regex.Pattern;
 
 @NoArgsConstructor
 @Component
-public class CrmValidator implements Validator<String>{
+public class CrmValidator implements Validator<CrmData>{
 
-    private static final String CRM_NUMBER_REGEX = "^\\d{6}$";
+    private static final String CRM_NUMBER_REGEX = "^\\d{4,6}$";
     private static final Pattern CRM_NUMBER_PATTERN = Pattern.compile(CRM_NUMBER_REGEX, Pattern.CASE_INSENSITIVE);
 
     @Override
-    public void validate(ArrayList<String> content) {
-        var number = content.get(0);
-        var registrationState = content.get(1);
+    public void validate(CrmData data) {
 
-        checkPatternNumber(number);
-        checkRegistrationState(registrationState);
+        checkPatternNumber(data.number());
+        checkRegistrationState(data.registrationState());
     }
 
     @Override

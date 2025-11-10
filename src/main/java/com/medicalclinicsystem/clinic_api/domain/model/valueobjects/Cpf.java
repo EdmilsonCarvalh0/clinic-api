@@ -1,13 +1,9 @@
 package com.medicalclinicsystem.clinic_api.domain.model.valueobjects;
 
-import com.medicalclinicsystem.clinic_api.application.validator.ValidatorFactory;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
-
-import java.util.ArrayList;
-import java.util.List;
 
 
 @NoArgsConstructor(force = true)
@@ -19,15 +15,15 @@ public class Cpf {
     private final Long number;
 
 
-    public Cpf(String cpfNumber, ValidatorFactory factory){
-        var cpf = cpfNumber.trim();
+    public Cpf(String cpfNumber){
+//        var cpf = cpfNumber.trim();
+//
+//        var normalized = new ArrayList<String>(List.of(cpfNumber));
+////        var validator = factory.getValidator(Cpf.class);
+////
+////        validator.validate(normalized);
 
-        var normalized = new ArrayList<String>(List.of(cpfNumber));
-        var validator = factory.getValidator(Cpf.class);
-
-        validator.validate(normalized);
-
-        this.number = Long.parseLong(cpf);
+        this.number = Long.parseLong(cpfNumber);
     }
 
     @Override

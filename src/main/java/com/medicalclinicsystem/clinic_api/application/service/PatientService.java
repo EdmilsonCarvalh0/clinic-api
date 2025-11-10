@@ -6,11 +6,13 @@ import com.medicalclinicsystem.clinic_api.api.dto.patient.PatientRegisterData;
 import com.medicalclinicsystem.clinic_api.api.dto.patient.PatientUpdateData;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Patient;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.Address;
-import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.Cpf;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.Email;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.PhoneNumber;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.builders.CpfBuilder;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.builders.EmailBuilder;
 import com.medicalclinicsystem.clinic_api.infrastructure.persistence.patient.PatientRepository;
 import com.medicalclinicsystem.clinic_api.application.validator.ValidatorFactory;
+import com.medicalclinicsystem.clinic_api.shared.datetime.DateTimeUtils;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -37,10 +39,12 @@ public class PatientService {
     public PatientDatailData registerPatient(PatientRegisterData dto){
         Patient patient = Patient.builder()
                 .name(dto.name())
-                .email(new Email(dto.email(), factory))
-                .cpf(new Cpf(dto.cpf(), factory))
+                .email(EmailBuilder.build(dto.email(), factory))
+                .cpf(new CpfBuilder()
+                        .withCpf(dto.cpf())
+                        .build(factory))
                 .phoneNumber(new PhoneNumber(dto.phoneNumber()))
-                .dateOfBirth(LocalDate.parse(dto.dateOfBirth(), DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+                .dateOfBirth(DateTimeUtils.parseDate(dto.dateOfBirth()))
                 .address(new Address(dto.address()))
                 .active(true)
                 .build();

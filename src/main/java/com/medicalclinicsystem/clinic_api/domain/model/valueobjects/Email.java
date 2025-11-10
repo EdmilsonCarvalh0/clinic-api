@@ -11,20 +11,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 @NoArgsConstructor
-@AllArgsConstructor
 @Embeddable
 public class Email {
 
     @Column(name = "email")
     private String content;
 
-    public Email(String emailContent, ValidatorFactory factory){
+    public Email(String emailContent){
         var email = emailContent.trim();
 
         var normalized = new ArrayList<>(List.of(email));
-        var validator = factory.getValidator(Email.class);
-
-        validator.validate(normalized);
+//        var validator = factory.getValidator(Email.class);
+//
+//        validator.validate(normalized);
 
         this.content = email;
     }

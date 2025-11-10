@@ -5,9 +5,9 @@ import com.medicalclinicsystem.clinic_api.api.dto.doctor.DoctorRegisterData;
 import com.medicalclinicsystem.clinic_api.api.dto.doctor.DoctorUpdateData;
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Doctor;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.Address;
-import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.Crm;
-import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.Email;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.PhoneNumber;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.builders.CrmBuilder;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.builders.EmailBuilder;
 import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.enums.Specialty;
 import com.medicalclinicsystem.clinic_api.infrastructure.persistence.doctor.DoctorRepository;
 import com.medicalclinicsystem.clinic_api.application.validator.ValidatorFactory;
@@ -35,9 +35,9 @@ public class DoctorService {
     public DoctorDatailData register(DoctorRegisterData dto) {
         Doctor doctor = Doctor.builder()
                 .name(dto.name())
-                .email(new Email(dto.email(), factory))
+                .email(EmailBuilder.build(dto.email(), factory))
+                .crm(CrmBuilder.build(dto.crm(), factory))
                 .phoneNumber(new PhoneNumber(dto.phoneNumber()))
-                .crm(new Crm (dto.crmNumber(), dto.registrationState(), factory))
                 .specialty(Specialty.fromString(dto.specialty()))
                 .address(new Address(dto.address()))
                 .active(true)
@@ -67,7 +67,7 @@ public class DoctorService {
                 .specialty(doctor.getSpecialty())
                 .crm(doctor.getCrm())
                 .email(dto.email() != null ?
-                        new Email(dto.email(), factory) : doctor.getEmail())
+                        EmailBuilder.build(dto.email(), factory) : doctor.getEmail())
                 .phoneNumber(dto.phoneNumber() != null ?
                         new PhoneNumber(dto.phoneNumber()) : doctor.getPhoneNumber())
                 .address(dto.address() != null ?

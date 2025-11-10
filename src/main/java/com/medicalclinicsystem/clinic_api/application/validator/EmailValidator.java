@@ -6,7 +6,6 @@ import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.Email;
 import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.regex.Pattern;
 
 @NoArgsConstructor
@@ -18,9 +17,9 @@ class EmailValidator implements Validator<String> {
     private static final Pattern EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX, Pattern.CASE_INSENSITIVE);
 
     @Override
-    public void validate(ArrayList<String> email){
+    public void validate(String email){
         // String regex = "^[a-zA-Z0-9._-]+@[a-z0-9]+\\.[a-z]+(\\.[a-z]+)?$";
-        if (EMAIL_PATTERN.matcher(email.get(0)).matches()){
+        if (!EMAIL_PATTERN.matcher(email.trim()).matches()){
             throw new InvalidInputException(Email.class.getSimpleName().toUpperCase(), ErrorMessages.INVALID_EMAIL);
         }
     }

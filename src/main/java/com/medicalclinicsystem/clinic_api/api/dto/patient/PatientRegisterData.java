@@ -1,6 +1,6 @@
 package com.medicalclinicsystem.clinic_api.api.dto.patient;
 
-import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.DataAddress;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.dto.AddressData;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -29,6 +29,6 @@ public record PatientRegisterData (
 
         @NotNull
         @Valid
-        DataAddress address
+        AddressData address
 ) {
 }

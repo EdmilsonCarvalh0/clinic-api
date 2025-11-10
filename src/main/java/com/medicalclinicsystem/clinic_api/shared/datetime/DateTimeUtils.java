@@ -16,6 +16,10 @@ public final class DateTimeUtils {
         return LocalTime.parse(time, DateTimePatterns.TIME_FORMATTER);
     }
 
+    public static String formatDate(LocalDate date){
+        return date.format(DateTimePatterns.DATE_FORMATTER);
+    }
+
     public static LocalDateTime toDateTime(String date, String time){
         return LocalDateTime.of(parseDate(date), parseTime(time));
     }
@@ -25,6 +29,6 @@ public final class DateTimeUtils {
     }
 
     public static String formatTime(LocalDateTime dateTime){
-        return dateTime.toLocalDate().format(DateTimePatterns.TIME_FORMATTER);
+        return dateTime.toLocalTime().format(DateTimePatterns.TIME_FORMATTER);
     }
 }

@@ -1,6 +1,7 @@
 package com.medicalclinicsystem.clinic_api.domain.model.valueobjects;
 
 
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.dto.AddressData;
 import jakarta.persistence.Embeddable;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -19,7 +20,7 @@ public class Address {
     private String number;
     private String complement;
 
-    public Address(DataAddress dto) {
+    public Address(AddressData dto) {
         this.street = dto.street();
         this.neighborhood = dto.neighborhood();
         this.cep = dto.cep();
@@ -29,7 +30,7 @@ public class Address {
         this.complement = dto.complement();
     }
 
-    public Address updateInfo(DataAddress dto){
+    public Address updateInfo(AddressData dto){
         if (dto.street() != null){
             street = dto.street();
         }

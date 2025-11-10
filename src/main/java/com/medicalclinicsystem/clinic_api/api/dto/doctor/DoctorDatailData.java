@@ -1,7 +1,7 @@
 package com.medicalclinicsystem.clinic_api.api.dto.doctor;
 
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Doctor;
-import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.DataAddress;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.dto.AddressData;
 
 public record DoctorDatailData(
         Long id,
@@ -10,7 +10,7 @@ public record DoctorDatailData(
         String phoneNumber,
         String crm,
         String specialty,
-        DataAddress address
+        AddressData address
 ) {
     public DoctorDatailData (Doctor doctor){
         this(doctor.getId(),
@@ -19,6 +19,6 @@ public record DoctorDatailData(
                 doctor.getPhoneNumber().toString(),
                 doctor.getCrm().toString(),
                 doctor.getSpecialty().toString(),
-                new DataAddress(doctor.getAddress()));
+                new AddressData(doctor.getAddress()));
     }
 }

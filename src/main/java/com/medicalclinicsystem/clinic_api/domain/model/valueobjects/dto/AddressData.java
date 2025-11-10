@@ -1,9 +1,10 @@
-package com.medicalclinicsystem.clinic_api.domain.model.valueobjects;
+package com.medicalclinicsystem.clinic_api.domain.model.valueobjects.dto;
 
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.Address;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
-public record DataAddress (
+public record AddressData(
         @NotBlank(message = "{street.required}")
         String street,
 
@@ -23,7 +24,7 @@ public record DataAddress (
         String number,
         String complement
 ) {
-        public DataAddress(Address address){
+        public AddressData(Address address){
                 this(address.getStreet(),
                         address.getNeighborhood(),
                         address.getCep(),

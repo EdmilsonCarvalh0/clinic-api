@@ -1,7 +1,8 @@
 package com.medicalclinicsystem.clinic_api.api.dto.patient;
 
 import com.medicalclinicsystem.clinic_api.domain.model.entities.Patient;
-import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.DataAddress;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.dto.AddressData;
+import com.medicalclinicsystem.clinic_api.shared.datetime.DateTimeUtils;
 
 import java.time.format.DateTimeFormatter;
 
@@ -12,7 +13,7 @@ public record PatientDatailData(
         String phoneNumber,
         String cpf,
         String dateOfBirth,
-        DataAddress address
+        AddressData address
 ) {
     public PatientDatailData(Patient patient){
         this(patient.getId(),
@@ -20,7 +21,7 @@ public record PatientDatailData(
                 patient.getEmail().toString(),
                 patient.getPhoneNumber().toString(),
                 patient.getCpf().toString(),
-                patient.getDateOfBirth().format(DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm")),
-                new DataAddress(patient.getAddress()));
+                DateTimeUtils.formatDate(patient.getDateOfBirth()),
+                new AddressData(patient.getAddress()));
     }
 }

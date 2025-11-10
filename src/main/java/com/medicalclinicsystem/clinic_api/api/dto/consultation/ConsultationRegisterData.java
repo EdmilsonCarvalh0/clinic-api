@@ -1,15 +1,13 @@
 package com.medicalclinicsystem.clinic_api.api.dto.consultation;
 
-import jakarta.validation.constraints.NotBlank;
+import com.medicalclinicsystem.clinic_api.domain.model.valueobjects.dto.AppointmentDateTimeData;
+import jakarta.validation.Valid;
 
 public record ConsultationRegisterData(
         Long patientId,
         Long doctorId,
 
-        @NotBlank(message = "{appointment.date.required}")
-        String date,
-
-        @NotBlank(message = "{appointment.hour.required)}")
-        String hour
+        @Valid
+        AppointmentDateTimeData dateTimeData
 ) {
 }
